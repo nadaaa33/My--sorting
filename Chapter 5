@@ -1,0 +1,35 @@
+requests = []
+
+n = int(input("Enter number of requests: "))
+
+for i in range(n):
+    name = input("Student name: ")
+    start = float(input("Start time: "))
+    end = float(input("End time: "))
+    requests.append([name, start, end])
+
+for i in range(len(requests)):
+    for j in range(i + 1, len(requests)):
+        if requests[j][2] < requests[i][2]:
+            temp = requests[i]
+            requests[i] = requests[j]
+            requests[j] = temp
+
+accepted = []
+rejected = []
+last_end = 0
+
+for r in requests:
+    if r[1] >= last_end:
+        accepted.append(r)
+        last_end = r[2]
+    else:
+        rejected.append(r)
+
+print("\nAccepted:")
+for item in accepted:
+    print(item[0], item[1], "-", item[2])
+
+print("\nRejected:")
+for item in rejected:
+    print(item[0], item[1], "-", item[2])
